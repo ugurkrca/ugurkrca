@@ -16,8 +16,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/ugurkrca/"><img src="https://img.shields.io/badge/linkedin-ugurkrca-ffb000?style=flat-square&labelColor=0b0906&logo=linkedin&logoColor=ffb000" alt="LinkedIn"></a>
-  <img src="https://img.shields.io/badge/based_in-istanbul-ffb000?style=flat-square&labelColor=0b0906" alt="Istanbul">
+  <a href="https://www.linkedin.com/in/ugurkrca/"><img src="https://img.shields.io/badge/linkedin-ugurkrca-8be9ff?style=flat-square&labelColor=0b0906&logo=linkedin&logoColor=8be9ff" alt="LinkedIn"></a>
+  <img src="https://img.shields.io/badge/based_in-istanbul-8be9ff?style=flat-square&labelColor=0b0906" alt="Istanbul">
 </p>
 
 <!-- every animation here is hand-made SVG + CSS. regenerate with: python3 scripts/gen.py -->
