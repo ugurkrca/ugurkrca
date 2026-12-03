@@ -1,6 +1,7 @@
 """Builds assets/stats.svg from live GitHub data. Needs GITHUB_TOKEN. Run by .github/workflows/stats.yml daily."""
 import json
 import os
+import re
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -78,6 +79,16 @@ def build(u):
     return s
 
 
+def same_stats(a, b):
+    """True when two renders differ only in the 'updated ... UTC' footer"""
+    strip = lambda s: re.sub(r"updated [^<]*UTC", "", s)
+    return strip(a) == strip(b)
+
+
 if __name__ == "__main__":
-    OUT.write_text(build(fetch()).render())
-    print("wrote", OUT)
+    new = build(fetch()).render()
+    if OUT.exists() and same_stats(OUT.read_text(), new):
+        print("stats unchanged, keeping", OUT)
+    else:
+        OUT.write_text(new)
+        print("wrote", OUT)
