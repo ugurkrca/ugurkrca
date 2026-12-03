@@ -1,20 +1,24 @@
 """Tiny helper for hand-built animated SVGs (CSS keyframes only, no JS, so GitHub renders them)."""
+import os
 from html import escape
 
 FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 
-# amber phosphor palette
-C = {
-    "bg": "#0b0906",
-    "panel": "#15100a",
-    "line": "#3d2c0f",
-    "faint": "#6b4a12",
-    "dim": "#b07a1c",
-    "amber": "#ffb000",
-    "hot": "#ffd479",
-    "red": "#ff6b3d",
-    "tile": "#2a1e0a",
+THEMES = {
+    # amber phosphor (default)
+    "amber": {"bg": "#0b0906", "panel": "#15100a", "line": "#3d2c0f", "faint": "#6b4a12", "dim": "#b07a1c",
+              "amber": "#ffb000", "hot": "#ffd479", "red": "#ff6b3d", "tile": "#2a1e0a"},
+    # amber body, cool cyan highlights
+    "amber-cyan": {"bg": "#0b0906", "panel": "#15100a", "line": "#3d2c0f", "faint": "#6b4a12", "dim": "#b07a1c",
+                   "amber": "#ffb000", "hot": "#8be9ff", "red": "#ff6b3d", "tile": "#2a1e0a"},
+    # green phosphor
+    "green": {"bg": "#050a06", "panel": "#0b140d", "line": "#173d22", "faint": "#1f5c30", "dim": "#3fa060",
+              "amber": "#33ff77", "hot": "#c2ffd6", "red": "#ff5f56", "tile": "#0f2416"},
+    # ice / IBM blue
+    "ice": {"bg": "#070b12", "panel": "#0d1420", "line": "#1c2d45", "faint": "#2a4a73", "dim": "#6f95c4",
+            "amber": "#8cc8ff", "hot": "#eaf5ff", "red": "#ff7a7a", "tile": "#111d2e"},
 }
+C = THEMES[os.environ.get("PROFILE_THEME", "amber-cyan")]
 
 
 def pct(t, T):

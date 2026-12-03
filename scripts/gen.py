@@ -1,11 +1,12 @@
 """Generates the static animated SVGs in assets/. Run: python3 scripts/gen.py"""
+import os
 import random
 from collections import deque
 from pathlib import Path
 
 from svgkit import C, Svg, tspans
 
-OUT = Path(__file__).resolve().parent.parent / "assets"
+OUT = Path(os.environ.get("PROFILE_OUT", Path(__file__).resolve().parent.parent / "assets"))
 GLOW = ('<filter id="glow" x="-5%" y="-5%" width="110%" height="110%">'
         '<feGaussianBlur stdDeviation=".6" result="b"/>'
         '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')

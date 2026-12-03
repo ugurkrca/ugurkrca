@@ -8,7 +8,7 @@ from pathlib import Path
 from svgkit import C, Svg, tspans
 
 USER = os.environ.get("GH_USER", "ugurkrca")
-OUT = Path(__file__).resolve().parent.parent / "assets" / "stats.svg"
+OUT = Path(os.environ.get("PROFILE_OUT", Path(__file__).resolve().parent.parent / "assets")) / "stats.svg"
 
 QUERY = """query($login:String!){user(login:$login){
   createdAt followers{totalCount}
